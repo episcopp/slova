@@ -179,7 +179,7 @@ const ART={
 const ACC={it:'àèéìòù',fr:'àâçéèêëîïôùûü',es:'áéíóúñü',de:'äöüß',pl:'ąćęłńóśźż',pt:'áàâãçéêíóôõú'};
 const KEY='slova_trainer_v1';
 // Оновлюється при кожному залитті на GitHub: версія і дата/час (за Римом).
-const APP_VERSION='2.4',APP_UPDATED='24.11.2026 09:40';
+const APP_VERSION='2.4.1',APP_UPDATED='25.12.2026 21:50';
 const ROUND=10;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
@@ -1538,7 +1538,7 @@ function commitQuick(ok){
 }
 function scheduleQuickClose(){
   clearTimeout(quickCloseT);
-  quickCloseT=setTimeout(()=>{if(view==='quick'){Q=null;go('home');}},2200);
+  quickCloseT=setTimeout(()=>{if(view==='quick'){Q=null;go('home');}},6000);
 }
 function renderQuick(){
   if(!Q){go('home');return;}
@@ -1595,6 +1595,8 @@ function renderQuick(){
   }else{
     const h=$('#hear');if(h)h.onclick=()=>say(Q.tl);
     if(Q.res.kind==='ok')fireConfetti();else shakeBad();
+    // speak the answer right away (still inside the tap that submitted it, which iOS requires)
+    if(!Q.spoken){Q.spoken=true;say(Q.tl);}
     scheduleQuickClose();
   }
 }
